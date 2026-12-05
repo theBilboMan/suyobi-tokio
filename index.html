@@ -147,6 +147,27 @@ details.grp li b{color:var(--ink)}
 .nrow .km{font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .nrow .st{font-size:13px;color:var(--muted);grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .nrow .st .pill{background:var(--chalk)}
+#v-sushi{--rojo:#B8322A;--petroleo:#1E4D5C}
+.sushi-hero{background:var(--petroleo);color:#FAF9F6;border-radius:20px;padding:22px 20px 20px;margin:4px 0 16px;position:relative;overflow:hidden}
+.sushi-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:var(--rojo)}
+.sushi-hero .sh-eye{font-size:11px;letter-spacing:.12em;font-weight:600;opacity:.85;position:relative;z-index:1}
+.sushi-hero b{display:block;font-family:var(--title);font-weight:400;font-size:40px;line-height:1.1;margin:6px 0 8px;position:relative;z-index:1}
+.sushi-hero p{margin:0;font-size:14.5px;line-height:1.45;max-width:85%;position:relative;z-index:1}
+.seg2{display:flex;border:1.5px solid var(--petroleo);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.seg2 button{flex:1;height:38px;border:0;background:transparent;color:var(--petroleo);font:600 14px/1 inherit;font-family:inherit}
+.seg2 button[aria-pressed="true"]{background:var(--petroleo);color:#FAF9F6}
+.sc{background:#FAF9F6;border:1px solid rgba(30,77,92,.25);border-left:5px solid var(--rojo);border-radius:16px;padding:14px 14px 12px;margin:0 0 12px}
+.sc-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sc-rank{background:var(--rojo);color:#FAF9F6;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.sc-rate{color:var(--petroleo);font-weight:700;font-size:13px}
+.sc-name{font-family:var(--title);font-weight:400;font-size:21px;line-height:1.2;margin:2px 0 4px;color:var(--petroleo)}
+.sc-jp{font-size:13px;color:var(--muted);margin:0 0 8px}
+.sc-near{font-size:15px;font-weight:700;color:#B8322A;margin:0 0 4px;display:flex;align-items:center;gap:4px}
+.sc-st,.sc-bud{font-size:14px;margin:0 0 6px}
+#v-sushi .go a.ap{background:var(--rojo)}
+#v-sushi .go a.gg{color:var(--petroleo);border-color:var(--petroleo)}
+#v-sushi .go{margin:10px 0 0}
+
 .card .vibe{font-family:var(--title);font-style:italic;font-size:15px;line-height:1.45}
 .card .vibe span,.nrow .vibe span{font-style:normal;font-family:var(--body,inherit);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#EC712C;margin-right:6px}
 .card .go a{padding:9px 8px;font-size:13px}
@@ -237,11 +258,11 @@ details.grp li b{color:var(--ink)}
         <p class="lead" id="n-lead"></p>
         <div class="chips" id="n-orig" role="group" aria-label="Desde dónde"></div>
         <p class="lead" id="n-gps" hidden></p>
-        <div class="paste" id="n-paste">
+        <div class="paste" id="n-paste" hidden>
           <input id="n-ll" type="text" inputmode="url" placeholder="Pegá coordenadas: 35.66291, 139.69489" aria-label="Pegar ubicación">
           <button type="button" class="qb" id="n-llgo">Usar</button>
         </div>
-        <p class="tip">En Google Maps mantené apretado el mapa justo sobre tu punto azul: arriba aparecen las coordenadas (35.66…, 139.69…). Copialas, pegalas acá y tocá Usar.</p>
+        <p class="tip" hidden>En Google Maps mantené apretado el mapa justo sobre tu punto azul: arriba aparecen las coordenadas (35.66…, 139.69…). Copialas, pegalas acá y tocá Usar.</p>
         <div class="chips" id="n-opts" role="group" aria-label="Opciones"></div>
         <div class="go web" id="n-web"></div>
         <div id="n-pick"></div>
@@ -303,8 +324,17 @@ details.grp li b{color:var(--ink)}
       </section>
 
       <section class="view" id="v-sushi" aria-label="Sushi">
-        <h1>Sushi</h1>
-        <div class="empty"><b>Lista en preparación</b>Todavía no hay locales cargados. Cuando la lista de sushi esté verificada aparece acá, con las mismas fichas y filtros.</div>
+        <div class="sushi-hero">
+          <span class="sh-eye">TOKIO 54 · MESA</span>
+          <b>Kaiten</b>
+          <p>Ranking Tabelog de sushi giratorio en Tokio: los 38 mejor puntuados, ordenados por nota.</p>
+        </div>
+        <div class="seg2" id="sushi-sort" role="group" aria-label="Orden">
+          <button type="button" data-s="near" aria-pressed="true">Más cerca</button><button type="button" data-s="rank" aria-pressed="false">Por nota</button><button type="button" data-s="cheap" aria-pressed="false">Más baratos</button>
+        </div>
+        <p class="tip">Orden "Más cerca": distancia en línea recta desde tu punto de Cerca hasta la estación del local, más los metros que Tabelog da de la estación al local. "Ir" calcula la ruta real. Sin humo adentro: lo exige la ordenanza de Tokio en locales con empleados.</p>
+        <div id="sushi-list"></div>
+        <p class="foot">Fuente: ranking de Tabelog, sushi giratorio en Tokio ordenado por nota, consultado el 5/12/2026. Próxima serie: Tabelog Sushi Tokyo 100 (2025).</p>
       </section>
 
       <section class="view" id="v-frases" aria-label="Frases">
@@ -1449,7 +1479,6 @@ var LISTS = {
 var GEO = {"lion": [35.659344, 139.69632], "eagle": [35.686508, 139.728195], "masako": [35.662476, 139.66803], "bigboy": [35.695465, 139.758499], "meg": [35.703888, 139.58226], "baroque": [35.703888, 139.58226], "offrecord": [35.651527, 139.757477], "gmb": [35.668915, 139.761917], "musium": [35.662334, 139.733658], "panamericana": [35.664352, 139.712662], "spincoaster": [35.646244, 139.704834], "violon": [35.705189, 139.632553], "nelken": [35.704002, 139.648193], "mignon": [35.703632, 139.622543], "juha": [35.701096, 139.599411], "pass": [35.655903, 139.705612], "mule": [35.663277, 139.694092], "barmusic": [35.657734, 139.69902], "analog": [35.659523, 139.695938], "bnp": [35.643639, 139.712875], "cave": [35.66058, 139.703552], "martha": [35.646141, 139.71347], "jbs": [35.657059, 139.696716], "kompakt": [35.648483, 139.679993], "rpm33": [35.65794, 139.699203], "banten": [35.646454, 139.708649], "howl": [35.657463, 139.696381], "biblio": [35.720901, 139.712952], "bunca": [35.749218, 139.567017], "acacia": [35.74353, 139.678604], "r-nightfly": [35.662804, 139.694717], "r-brownsugar": [35.645996, 139.714447], "r-aliollie": [35.625828, 139.726028], "r-b10": [35.645893, 139.707306], "r-oolong": [35.695488, 139.704529], "r-michi": [35.707973, 139.770065], "r-birdsong": [35.609509, 139.669693], "r-honeybee": [35.648106, 139.679001], "r-poorcow": [35.661789, 139.669022], "r-waltz": [35.707752, 139.771133], "r-20c": [35.713055, 139.778473], "r-87": [35.660458, 139.702774], "r-quattro": [35.662212, 139.699203], "r-bossa": [35.662407, 139.695618], "r-inc": [35.661018, 139.706055], "r-quads": [35.743538, 139.882721], "r-strawberry": [35.662426, 139.697723], "r-tangle": [35.65715, 139.697189], "r-asbury": [35.65715, 139.697189], "r-buyback": [35.646347, 139.709259], "r-ebony": [35.658676, 139.696472], "r-stones": [35.699425, 139.697144], "r-velvet": [35.69083, 139.709167], "r-tambi": [35.648495, 139.7099], "r-spotlight": [35.665482, 139.756836], "r-sailin": [35.649506, 139.707642], "r-takk": [35.657436, 139.694305], "r-future": [35.698429, 139.478226], "r-staytuned": [35.704521, 139.663834]};
 PLACES.forEach(function(p){ if(p.g) GEO[p.id]=p.g; });
 var ORIGINS = [
-  ["aqui","Aquí · Kichijōji", 35.703934, 139.577938],
   ["gps","Mi ubicación", null, null],
   ["shibuya","Shibuya", 35.658768, 139.702940],
   ["harajuku","Harajuku", 35.671204, 139.702824],
@@ -1462,11 +1491,11 @@ var ORIGINS = [
   ["ueno","Ueno", 35.713733, 139.776844],
   ["kichijoji","Kichijōji", 35.703045, 139.579267]
 ];
-var NEAR = {o:"aqui", lat:35.703934, lon:139.577938, smoke:true, gpsMsg:""};
-try { var sv = JSON.parse(localStorage.getItem("suiyobi.near.v3")||"null"); if(sv && sv.o){ NEAR.o = sv.o; NEAR.lat = sv.lat; NEAR.lon = sv.lon; NEAR.smoke = sv.smoke !== false; } } catch(e){}
-function saveNear(){ try { localStorage.setItem("suiyobi.near.v3", JSON.stringify({o:NEAR.o, lat:NEAR.lat, lon:NEAR.lon, smoke:NEAR.smoke})); } catch(e){} }
+var NEAR = {o:"gps", lat:35.658768, lon:139.702940, smoke:true, gpsMsg:""};
+try { var sv = JSON.parse(localStorage.getItem("suiyobi.near.v4")||"null"); if(sv && sv.o){ NEAR.o = sv.o; NEAR.lat = sv.lat; NEAR.lon = sv.lon; NEAR.smoke = sv.smoke !== false; } } catch(e){}
+function saveNear(){ try { localStorage.setItem("suiyobi.near.v4", JSON.stringify({o:NEAR.o, lat:NEAR.lat, lon:NEAR.lon, smoke:NEAR.smoke})); } catch(e){} }
 function km(p){
-  var g = GEO[p.id]; if(!g || NEAR.lat == null) return null;
+  var g = p.g || GEO[p.id]; if(!g || NEAR.lat == null) return null;
   var R = 6371, toR = Math.PI/180, dLa = (g[0]-NEAR.lat)*toR, dLo = (g[1]-NEAR.lon)*toR;
   var x = Math.sin(dLa/2)*Math.sin(dLa/2) + Math.cos(NEAR.lat*toR)*Math.cos(g[0]*toR)*Math.sin(dLo/2)*Math.sin(dLo/2);
   return 2*R*Math.asin(Math.sqrt(x));
@@ -1663,7 +1692,7 @@ function nearSearch(){
 }
 
 var GNAME = {A:"Alfa", B:"Bravo", C:"Charlie"};
-function quick(p){
+function quick(p, nophoto){
   var m = mk(p.id), w = el("div","quick");
   w.addEventListener("click", function(ev){ ev.stopPropagation(); });
   var tg = function(key, icn, on, off){
@@ -1683,7 +1712,7 @@ function quick(p){
   w.appendChild(gr);
   var ph = el("button","qb ic"); ph.type="button"; ph.appendChild(ico("snap",18)); ph.setAttribute("aria-label", PH[p.id] ? "Cambiar mi foto" : "Tomar foto");
   ph.addEventListener("click", function(){ pickFor = p; $("pick").value = ""; $("pick").click(); });
-  w.appendChild(ph);
+  if(!nophoto) w.appendChild(ph);
   return w;
 }
 
@@ -1831,6 +1860,83 @@ document.getElementById("n-llgo").addEventListener("click", function(){
   try { navigator.clipboard.readText().then(function(t){ $("n-ll").value = t; useLL(t); }, function(){ NEAR.gpsMsg = "Pegá el link en el campo y tocá Usar."; renderNear(); }); } catch(e){ NEAR.gpsMsg = "Pegá el link en el campo y tocá Usar."; renderNear(); }
 });
 document.getElementById("n-ll").addEventListener("change", function(){ if(this.value.trim()) useLL(this.value.trim()); });
+var KAITEN = [
+ [1,"Nemuro Hanamaru · KITTE Marunouchi","根室花まる KITTE丸の内店","Nemuro Hanamaru Kitte Marunouchi","Tokyo",279,3.55,[2000,2999],[2000,2999]],
+ [2,"Toriton · Atre Shinagawa","海鮮寿し トリトン アトレ品川店","Kaisen-zushi Toriton Atore Shinagawa","Shinagawa",171,3.51,[3000,3999],[3000,3999]],
+ [3,"Ginza Onodera · Honten","廻転鮨 銀座おのでら 本店","Kaiten-zushi Ginza Onodera Honten","Omotesandō",236,3.49,[4000,4999],[4000,4999]],
+ [4,"Kaiten Toyama-zushi · Ginza","廻転とやま鮨 銀座","Kaiten Toyama-zushi Ginza","Uchisaiwaichō",347,3.49,[3000,3999],[1000,1999]],
+ [5,"Haneda Ichiba · GranSta Tokyo","回転寿司 羽田市場 グランスタ東京店","Kaiten-zushi Haneda Ichiba Guransuta Tōkyō","Tokyo",125,3.49,[4000,4999],[3000,3999]],
+ [6,"Edokko","回転寿司 江戸ッ子","Kaiten-zushi Edokko","Kanda",41,3.49,[2000,2999],[0,999]],
+ [7,"Sushi Daidokoroya · Sangenjaya","すし 台所家 三軒茶屋店","Sushi Daidokoroya Sangenjaya","Sangenjaya",113,3.49,[2000,2999],[1000,1999]],
+ [8,"Daikoku-san","大黒さん","Daikoku-san","Machida",230,3.49,[2000,2999],[3000,3999]],
+ [9,"Katsumidori · Meguro","回し寿司 活 活美登利 目黒店","Mawashi-zushi Katsu Katsumidori Meguro","Meguro",114,3.48,[2000,2999],[1000,1999]],
+ [10,"Ginza Onodera Musuko · Shibuya","鮨 銀座おのでら 息子渋谷店","Sushi Ginza Onodera Musuko Shibuya","Shibuya",154,3.48,[4000,4999],[4000,4999]],
+ [11,"Moriichi · Kinshichō Termina II","もり一 錦糸町テルミナⅡ店","Moriichi Kinshichō Terumina Tsū","Kinshichō",99,3.48,[1000,1999],[2000,2999]],
+ [12,"Moriichi · Tabata","もり一 田端駅前店","Moriichi Tabata Ekimae","Tabata",79,3.48,[1000,1999],[1000,1999]],
+ [13,"Moriichi · Kameido","もり一 亀戸駅前店","Moriichi Kameido Ekimae","Kameido",74,3.48,[1000,1999],[1000,1999]],
+ [14,"Toriton · Tokyo Solamachi","回転寿し トリトン 東京ソラマチ店","Kaiten-zushi Toriton Tōkyō Soramachi","Oshiage",45,3.46,[5000,5999],[4000,4999]],
+ [15,"Toriton · Ikebukuro Tōbu","回転寿し トリトン 池袋東武店","Kaiten-zushi Toriton Ikebukuro Tōbu","Ikebukuro",131,3.46,[4000,4999],[6000,7999]],
+ [16,"Numazukō · Shinjuku Honten","沼津港 新宿本店","Numazukō Shinjuku Honten","Shinjuku-sanchōme",166,3.46,[2000,2999],[2000,2999]],
+ [17,"Wakataka · Ikebukuro Sunshine 60-dōri","回し鮨 若貴 池袋サンシャイン60通り店","Mawashi-zushi Wakataka Ikebukuro Sanshain Rokujū-dōri","Ikebukuro",423,3.46,[1000,1999],[0,999]],
+ [18,"Asuka","回転寿司 飛鳥","Kaiten-zushi Asuka","Ōji-ekimae",212,3.46,[1000,1999],[2000,2999]],
+ [19,"Kirari · Hachiōji OPA","金沢回転寿司 輝らり 八王子OPA店","Kanazawa Kaiten-zushi Kirari Hachiōji Opa","Hachiōji",127,3.46,[3000,3999],[2000,2999]],
+ [20,"Nemuro Hanamaru · Metro M Kōrakuen","回転寿司 根室花まる メトロエム後楽園店","Kaiten-zushi Nemuro Hanamaru Metoro Emu Kōrakuen","Kōrakuen",13,3.45,[2000,2999],[2000,2999]],
+ [21,"Katsumidori · Granduo Kamata","回し寿司 活 活美登利 グランデュオ蒲田店","Mawashi-zushi Katsu Katsumidori Gurandyuo Kamata","Kamata",49,3.45,[2000,2999],[1000,1999]],
+ [22,"Shiogamakō · Ōimachi Tracks","廻鮮寿司 塩釜港 大井町トラックス","Kaisen-zushi Shiogamakō Ōimachi Torakkusu","Ōimachi",206,3.45,[3000,3999],[2000,2999]],
+ [23,"Ariso-zushi · Edo Kōji (Haneda T3)","ありそ鮨し 江戸小路店","Ariso-zushi Edo Kōji","Haneda T3",167,3.45,[4000,4999],[5000,5999]],
+ [24,"Hyūgamaru · Asakusa Honten","日向丸 浅草本店","Hyūgamaru Asakusa Honten","Asakusa",213,3.45,[4000,4999],[2000,2999]],
+ [25,"Edokko Smart Lane · Kanda Kitaguchi","神田江戸ッ子寿司 スマートレーン北口店","Kanda Edokko-zushi Sumāto Rēn Kitaguchi","Kanda",39,3.45,[3000,3999],[1000,1999]],
+ [26,"Yamato-zushi · Kameido Clock","南房総 やまと寿司 カメイドクロック店","Minami-Bōsō Yamato-zushi Kameido Kurokku","Kameido",369,3.44,[2000,2999],[2000,2999]],
+ [27,"CHOJIRO · Futako-Tamagawa","廻転寿司 CHOJIRO 二子玉川店","Kaiten-zushi Chōjirō Futako-Tamagawa","Futako-Tamagawa",50,3.43,[4000,4999],[3000,3999]],
+ [28,"Himawari-zushi · Shintoshin","ひまわり寿司 新都心店","Himawari-zushi Shintoshin","Shinjuku",275,3.43,[2000,2999],[1000,1999]],
+ [29,"Edokko · Ueno Ekimae","回転寿司 江戸ッ子 上野駅前店","Kaiten-zushi Edokko Ueno Ekimae","Keisei Ueno",135,3.43,[2000,2999],[1000,1999]],
+ [30,"Gyoshin · Jiyūgaoka","ぎょしん 自由が丘店","Gyoshin Jiyūgaoka","Jiyūgaoka",153,3.42,[2000,2999],[3000,3999]],
+ [31,"Tsukiji Gin'ikkan · Musashi-Koyama","築地 銀一貫","Tsukiji Gin'ikkan","Musashi-Koyama",115,3.41,[2000,2999],[1000,1999]],
+ [32,"ABURI Hyakkan · Ariake Garden","ABURI 百貫 有明ガーデン店","Aburi Hyakkan Ariake Gāden","Ariake Tennis no Mori",369,3.40,[2000,2999],[2000,2999]],
+ [33,"Katsumidori · Emio Shakujii-kōen","回し寿司 活 活美登利 エミオ石神井公園店","Mawashi-zushi Katsu Katsumidori Emio Shakujii-kōen","Shakujii-kōen",84,3.40,[2000,2999],[1000,1999]],
+ [34,"Morimori-zushi · Trie Keiō Chōfu","北陸金沢まわる寿し もりもり寿し トリエ京王調布店","Hokuriku Kanazawa Mawaru-zushi Morimori-zushi Torie Keiō Chōfu","Chōfu",59,3.39,[3000,3999],[1000,1999]],
+ [35,"Yamato-zushi · Shinozaki","南房総やまと寿司 篠崎店","Minami-Bōsō Yamato-zushi Shinozaki","Shinozaki",367,3.39,[2000,2999],[2000,2999]],
+ [36,"Morimori-zushi · LaLa Terrace Kita-Ayase","もりもり寿し ららテラス北綾瀬店","Morimori-zushi Rara Terasu Kita-Ayase","Kita-Ayase",178,3.38,[4000,4999],[1000,1999]],
+ [37,"Kanazawa Maimon-zushi · Ueno","金沢まいもん寿司 上野店","Kanazawa Maimon-zushi Ueno","Ueno-hirokōji",91,3.37,[4000,4999],[4000,4999]],
+ [38,"Nihonbashi Iki · Grandberry Park","日本橋 粋 グランベリーパーク店","Nihonbashi Iki Guranberī Pāku","Minami-Machida Grandberry Park",240,3.36,[3000,3999],[2000,2999]]
+];
+function yen(n){ return "¥"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function usd(n){ return Math.round(n/159.5); }
+function band(b){ return b[0] ? yen(b[0])+"–"+yen(b[1]).slice(1)+" (US$"+usd(b[0])+"–"+usd(b[1])+")" : "hasta "+yen(b[1])+" (US$"+usd(b[1])+")"; }
+var STGEO = {"Tokyo": [35.681424, 139.765976], "Shinagawa": [35.628681, 139.738847], "Omotesandō": [35.665247, 139.712314], "Uchisaiwaichō": [35.66975, 139.75561], "Kanda": [35.691777, 139.770706], "Sangenjaya": [35.643716, 139.670156], "Machida": [35.543113, 139.445407], "Meguro": [35.633435, 139.715569], "Shibuya": [35.658943, 139.701481], "Kinshichō": [35.697061, 139.814404], "Tabata": [35.737781, 139.761229], "Kameido": [35.697526, 139.826526], "Oshiage": [35.710702, 139.812935], "Ikebukuro": [35.730263, 139.710661], "Shinjuku-sanchōme": [35.690772, 139.705331], "Hachiōji": [35.655555, 139.338998], "Kōrakuen": [35.707898, 139.751864], "Kamata": [35.562017, 139.715095], "Ōimachi": [35.607109, 139.734967], "Asakusa": [35.710692, 139.797592], "Futako-Tamagawa": [35.611788, 139.626685], "Shinjuku": [35.689855, 139.699935], "Keisei Ueno": [35.711232, 139.773571], "Jiyūgaoka": [35.607224, 139.668664], "Musashi-Koyama": [35.620538, 139.704524], "Ariake Tennis no Mori": [35.639964, 139.78888], "Shakujii-kōen": [35.743563, 139.606981], "Chōfu": [35.652181, 139.543988], "Shinozaki": [35.706017, 139.903698], "Kita-Ayase": [35.777117, 139.832035], "Ōji-ekimae": [35.752538, 139.73809], "Haneda T3": [35.544676, 139.768968], "Ueno-hirokōji": [35.707523, 139.773315], "Minami-Machida Grandberry Park": [35.511502, 139.470318]};
+var SUSHI_ST = {sort:"near"};
+function renderSushi(){
+  var box = $("sushi-list"); if(!box) return; box.textContent = "";
+  var rows = KAITEN.slice();
+  rows.forEach(function(k){ var g = STGEO[k[4]]; k.d = g && NEAR.lat!=null ? km({id:"_", g:g}) : null; });
+  if(SUSHI_ST.sort === "near") rows.sort(function(a,b){ return ((a.d==null?999:a.d)+a[5]/1000) - ((b.d==null?999:b.d)+b[5]/1000); });
+  if(SUSHI_ST.sort === "cheap") rows.sort(function(a,b){ return a[7][0]-b[7][0] || a[0]-b[0]; });
+  rows.forEach(function(k){
+    var p = {id:"k-"+k[0], name:k[1]};
+    var c = el("article","sc");
+    var top = el("div","sc-top"); top.appendChild(el("span","sc-rank","#"+k[0])); top.appendChild(el("span","sc-rate","Tabelog "+k[6].toFixed(2)));
+    var m = marks[p.id]; if(m && m.grade) top.appendChild(el("span","pill grade g"+m.grade, GNAME[m.grade]));
+    c.appendChild(top);
+    c.appendChild(el("h3","sc-name",k[1]));
+    c.appendChild(el("p","sc-jp",k[2]+" · "+k[3]));
+    var dl = el("p","sc-near"); if(k.d!=null){ dl.appendChild(ico("pin",15)); dl.appendChild(document.createTextNode(" "+kmText(k.d)+" desde "+originName()+" hasta la estación "+k[4])); c.appendChild(dl); }
+    c.appendChild(el("p","sc-st","El local está a "+k[5]+" m de la estación "+k[4]+" (Tabelog)"));
+    c.appendChild(el("p","sc-bud","Noche "+band(k[7])+" · Mediodía "+band(k[8])));
+    var q = encodeURIComponent(k[2]), w = el("div","go");
+    var a = el("a","ap"); a.appendChild(ico("nav",15)); a.appendChild(document.createTextNode("Apple Maps"));
+    a.href = "https://maps.apple.com/?saddr="+NEAR.lat+","+NEAR.lon+"&daddr="+q+"&dirflg=r";
+    var g = el("a","gg"); g.appendChild(ico("nav",15)); g.appendChild(document.createTextNode("Google Maps"));
+    g.href = "https://www.google.com/maps/dir/?api=1&origin="+NEAR.lat+","+NEAR.lon+"&destination="+q+"&travelmode=transit";
+    [a,g].forEach(function(x){ x.target="_blank"; x.rel="noopener"; }); w.appendChild(a); w.appendChild(g); c.appendChild(w);
+    c.appendChild(quick(p, true));
+    box.appendChild(c);
+  });
+}
+[].forEach.call(document.querySelectorAll("#sushi-sort button"), function(b){
+  b.addEventListener("click", function(){ SUSHI_ST.sort = b.getAttribute("data-s"); [].forEach.call(document.querySelectorAll("#sushi-sort button"), function(x){ x.setAttribute("aria-pressed", String(x===b)); }); renderSushi(); });
+});
+renderSushi();
+var _rn0 = renderNear; renderNear = function(){ _rn0(); try{ renderSushi(); }catch(e){} };
 function locate(){
   NEAR.gpsMsg = "Buscando tu ubicación…"; renderNear();
   var fail = function(){ NEAR.gpsMsg = (window.self !== window.top) ? "Dentro de Claude esta vista no recibe el GPS. Abrí la versión instalada en tu pantalla de inicio, o elegí la estación más cercana." : "No se pudo leer el GPS. Revisá que Safari tenga permiso de ubicación para esta página."; renderNear(); };
