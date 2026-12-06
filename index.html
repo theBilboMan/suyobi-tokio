@@ -147,26 +147,33 @@ details.grp li b{color:var(--ink)}
 .nrow .km{font-size:15px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:4px}
 .nrow .st{font-size:13px;color:var(--muted);grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .nrow .st .pill{background:var(--chalk)}
-#v-sushi{--rojo:#B8322A;--petroleo:#1E4D5C}
-.sushi-hero{background:var(--petroleo);color:#FAF9F6;border-radius:20px;padding:22px 20px 20px;margin:4px 0 16px;position:relative;overflow:hidden}
-.sushi-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:var(--rojo)}
-.sushi-hero .sh-eye{font-size:11px;letter-spacing:.12em;font-weight:600;opacity:.85;position:relative;z-index:1}
-.sushi-hero b{display:block;font-family:var(--title);font-weight:400;font-size:40px;line-height:1.1;margin:6px 0 8px;position:relative;z-index:1}
-.sushi-hero p{margin:0;font-size:14.5px;line-height:1.45;max-width:85%;position:relative;z-index:1}
-.seg2{display:flex;border:1.5px solid var(--petroleo);border-radius:999px;overflow:hidden;margin-bottom:10px}
-.seg2 button{flex:1;height:38px;border:0;background:transparent;color:var(--petroleo);font:600 14px/1 inherit;font-family:inherit}
-.seg2 button[aria-pressed="true"]{background:var(--petroleo);color:#FAF9F6}
-.sc{background:#FAF9F6;border:1px solid rgba(30,77,92,.25);border-left:5px solid var(--rojo);border-radius:16px;padding:14px 14px 12px;margin:0 0 12px}
+#v-sushi{--burdeos:#42060B;--carmin:#701519;--noche:#2D0407;--rubi:#D42A5B;--ambar:#F08A3C;--laton:#C9973F;--rosa:#CC867B;--crema:#FAF0E6}
+.sushi-hero{background:radial-gradient(circle at 82% 18%,rgba(212,42,91,.9) 0 34px,transparent 36px),radial-gradient(circle at 93% 60%,rgba(240,138,60,.85) 0 18px,transparent 20px),radial-gradient(circle at 84% 86%,rgba(201,151,63,.8) 0 12px,transparent 14px),linear-gradient(160deg,var(--carmin),var(--noche));color:var(--crema);border-radius:20px;padding:22px 20px 20px;margin:4px 0 16px;border:1px solid var(--laton)}
+.sushi-hero .sh-eye{font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--laton)}
+.sushi-hero b{display:block;font-family:var(--title);font-weight:400;font-size:40px;line-height:1.1;margin:6px 0 8px}
+.sushi-hero p{margin:0;font-size:14.5px;line-height:1.45;max-width:72%;color:#F3D9CC}
+.seg2{display:flex;border:1.5px solid var(--carmin);border-radius:999px;overflow:hidden;margin-bottom:10px}
+.seg2 button{flex:1;height:38px;border:0;background:transparent;color:var(--carmin);font:600 14px/1 inherit;font-family:inherit}
+.seg2 button[aria-pressed="true"]{background:var(--carmin);color:var(--crema)}
+.sc{background:linear-gradient(170deg,var(--burdeos),var(--noche));color:var(--crema);border:1px solid rgba(201,151,63,.45);border-left:5px solid var(--rubi);border-radius:16px;padding:14px 14px 12px;margin:0 0 12px}
 .sc-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.sc-rank{background:var(--rojo);color:#FAF9F6;font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
-.sc-rate{color:var(--petroleo);font-weight:700;font-size:13px}
-.sc-name{font-family:var(--title);font-weight:400;font-size:21px;line-height:1.2;margin:2px 0 4px;color:var(--petroleo)}
-.sc-jp{font-size:13px;color:var(--muted);margin:0 0 8px}
-.sc-near{font-size:15px;font-weight:700;color:#B8322A;margin:0 0 4px;display:flex;align-items:center;gap:4px}
-.sc-st,.sc-bud{font-size:14px;margin:0 0 6px}
-#v-sushi .go a.ap{background:var(--rojo)}
-#v-sushi .go a.gg{color:var(--petroleo);border-color:var(--petroleo)}
+.sc-rank{background:var(--rubi);color:var(--crema);font-weight:700;font-size:13px;border-radius:999px;padding:4px 10px}
+.sc-rate{color:var(--ambar);font-weight:700;font-size:13px}
+.sc-name{font-family:var(--title);font-weight:400;font-size:21px;line-height:1.2;margin:2px 0 4px;color:#F7D2B4}
+.sc-jp{font-size:13px;color:var(--rosa);margin:0 0 8px}
+#v-sushi .go a.ap{background:var(--rubi);color:var(--crema)}
+#v-sushi .go a.gg{background:transparent;color:var(--crema);border-color:var(--laton)}
 #v-sushi .go{margin:10px 0 0}
+.sc-note{font-family:var(--title);font-style:italic;font-size:15px;line-height:1.45;margin:8px 0 2px;color:#F7D2B4}
+.sc-note span{font-style:normal;font-family:inherit;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ambar);margin-right:6px}
+.sc.tried{border-left-color:var(--ambar);box-shadow:0 0 0 1px var(--ambar) inset}
+#v-sushi .sc .quick{border-top-color:rgba(201,151,63,.3)}
+#v-sushi .sc .qb,#v-sushi .sc .grades{background:transparent;color:var(--crema);border-color:rgba(250,240,230,.35)}
+#v-sushi .sc .gb{color:var(--crema)}
+#v-sushi .sc .qb[aria-pressed="true"]{background:var(--laton);color:var(--noche);border-color:var(--laton)}
+#v-sushi .sc .gb[aria-pressed="true"].gA{background:var(--rubi);color:var(--crema)}
+#v-sushi .sc .gb[aria-pressed="true"].gB{background:var(--ambar);color:var(--noche)}
+#v-sushi .sc .gb[aria-pressed="true"].gC{background:var(--laton);color:var(--noche)}
 
 .card .vibe{font-family:var(--title);font-style:italic;font-size:15px;line-height:1.45}
 .card .vibe span,.nrow .vibe span{font-style:normal;font-family:var(--body,inherit);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#EC712C;margin-right:6px}
@@ -327,7 +334,7 @@ details.grp li b{color:var(--ink)}
         <div class="sushi-hero">
           <span class="sh-eye">TOKIO 54 · MESA</span>
           <b>Kaiten</b>
-          <p>Ranking Tabelog de sushi giratorio en Tokio: los 38 mejor puntuados, ordenados por nota.</p>
+          <p>Ranking Tabelog de sushi giratorio en Tokio: los 38 mejor puntuados, por cercanía, nota o precio.</p>
         </div>
         <div class="seg2" id="sushi-sort" role="group" aria-label="Orden">
           <button type="button" data-s="near" aria-pressed="true">Más cerca</button><button type="button" data-s="rank" aria-pressed="false">Por nota</button><button type="button" data-s="cheap" aria-pressed="false">Más baratos</button>
@@ -1884,7 +1891,7 @@ var KAITEN = [
  [21,"Katsumidori · Granduo Kamata","回し寿司 活 活美登利 グランデュオ蒲田店","Mawashi-zushi Katsu Katsumidori Gurandyuo Kamata","Kamata",49,3.45,[2000,2999],[1000,1999]],
  [22,"Shiogamakō · Ōimachi Tracks","廻鮮寿司 塩釜港 大井町トラックス","Kaisen-zushi Shiogamakō Ōimachi Torakkusu","Ōimachi",206,3.45,[3000,3999],[2000,2999]],
  [23,"Ariso-zushi · Edo Kōji (Haneda T3)","ありそ鮨し 江戸小路店","Ariso-zushi Edo Kōji","Haneda T3",167,3.45,[4000,4999],[5000,5999]],
- [24,"Hyūgamaru · Asakusa Honten","日向丸 浅草本店","Hyūgamaru Asakusa Honten","Asakusa",213,3.45,[4000,4999],[2000,2999]],
+ [24,"Hinata Maru · Asakusa Honten","日向丸 浅草本店","Hinatamaru Asakusa Honten","Asakusa",213,3.44,[4000,4999],[2000,2999]],
  [25,"Edokko Smart Lane · Kanda Kitaguchi","神田江戸ッ子寿司 スマートレーン北口店","Kanda Edokko-zushi Sumāto Rēn Kitaguchi","Kanda",39,3.45,[3000,3999],[1000,1999]],
  [26,"Yamato-zushi · Kameido Clock","南房総 やまと寿司 カメイドクロック店","Minami-Bōsō Yamato-zushi Kameido Kurokku","Kameido",369,3.44,[2000,2999],[2000,2999]],
  [27,"CHOJIRO · Futako-Tamagawa","廻転寿司 CHOJIRO 二子玉川店","Kaiten-zushi Chōjirō Futako-Tamagawa","Futako-Tamagawa",50,3.43,[4000,4999],[3000,3999]],
@@ -1904,6 +1911,7 @@ function yen(n){ return "¥"+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
 function usd(n){ return Math.round(n/159.5); }
 function band(b){ return b[0] ? yen(b[0])+"–"+yen(b[1]).slice(1)+" (US$"+usd(b[0])+"–"+usd(b[1])+")" : "hasta "+yen(b[1])+" (US$"+usd(b[1])+")"; }
 var STGEO = {"Tokyo": [35.681424, 139.765976], "Shinagawa": [35.628681, 139.738847], "Omotesandō": [35.665247, 139.712314], "Uchisaiwaichō": [35.66975, 139.75561], "Kanda": [35.691777, 139.770706], "Sangenjaya": [35.643716, 139.670156], "Machida": [35.543113, 139.445407], "Meguro": [35.633435, 139.715569], "Shibuya": [35.658943, 139.701481], "Kinshichō": [35.697061, 139.814404], "Tabata": [35.737781, 139.761229], "Kameido": [35.697526, 139.826526], "Oshiage": [35.710702, 139.812935], "Ikebukuro": [35.730263, 139.710661], "Shinjuku-sanchōme": [35.690772, 139.705331], "Hachiōji": [35.655555, 139.338998], "Kōrakuen": [35.707898, 139.751864], "Kamata": [35.562017, 139.715095], "Ōimachi": [35.607109, 139.734967], "Asakusa": [35.710692, 139.797592], "Futako-Tamagawa": [35.611788, 139.626685], "Shinjuku": [35.689855, 139.699935], "Keisei Ueno": [35.711232, 139.773571], "Jiyūgaoka": [35.607224, 139.668664], "Musashi-Koyama": [35.620538, 139.704524], "Ariake Tennis no Mori": [35.639964, 139.78888], "Shakujii-kōen": [35.743563, 139.606981], "Chōfu": [35.652181, 139.543988], "Shinozaki": [35.706017, 139.903698], "Kita-Ayase": [35.777117, 139.832035], "Ōji-ekimae": [35.752538, 139.73809], "Haneda T3": [35.544676, 139.768968], "Ueno-hirokōji": [35.707523, 139.773315], "Minami-Machida Grandberry Park": [35.511502, 139.470318]};
+var KNOTE = {24:"Probado por Suiyobi: muy bien como kaiten. Lo maneja directamente un mayorista del mercado de pescado; además del sushi hay platos de estilo Edo: a la parrilla, marinados y guisados."};
 var SUSHI_ST = {sort:"near"};
 function renderSushi(){
   var box = $("sushi-list"); if(!box) return; box.textContent = "";
@@ -1922,6 +1930,7 @@ function renderSushi(){
     var dl = el("p","sc-near"); if(k.d!=null){ dl.appendChild(ico("pin",15)); dl.appendChild(document.createTextNode(" "+kmText(k.d)+" desde "+originName()+" hasta la estación "+k[4])); c.appendChild(dl); }
     c.appendChild(el("p","sc-st","El local está a "+k[5]+" m de la estación "+k[4]+" (Tabelog)"));
     c.appendChild(el("p","sc-bud","Noche "+band(k[7])+" · Mediodía "+band(k[8])));
+    if(KNOTE[k[0]]){ var kn = el("p","sc-note"); kn.appendChild(el("span",null,"Suiyobi San")); kn.appendChild(document.createTextNode(KNOTE[k[0]])); c.appendChild(kn); c.classList.add("tried"); }
     var q = encodeURIComponent(k[2]), w = el("div","go");
     var a = el("a","ap"); a.appendChild(ico("nav",15)); a.appendChild(document.createTextNode("Apple Maps"));
     a.href = "https://maps.apple.com/?saddr="+NEAR.lat+","+NEAR.lon+"&daddr="+q+"&dirflg=r";
